@@ -1,0 +1,843 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap');
+@import "tailwindcss";
+
+/* Performance optimizations */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Mobile viewport optimization */
+@viewport {
+  width: device-width;
+  initial-scale: 1;
+  maximum-scale: 1;
+  user-scalable: no;
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+
+  /* Increase tap targets for touch devices */
+  button,
+  .cursor-pointer {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Reduce hover effects on touch devices */
+  .hover\:bg-gray-200:hover {
+    background-color: inherit;
+  }
+
+  /* Improve scrolling on touch devices */
+  * {
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
+}
+
+/* Responsive typography */
+html {
+  font-size: 16px;
+}
+
+@media (max-width: 640px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 1024px) {
+  html {
+    font-size: 18px;
+  }
+}
+
+/* Backdrop blur utility class */
+.backdrop-blur-custom {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Enhanced mobile sidebar overlay effects */
+.mobile-sidebar-overlay {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.3s ease-in-out;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+/* Smooth blur animation for mobile sidebar */
+.mobile-sidebar-overlay.entering {
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+  background: rgba(0, 0, 0, 0);
+}
+
+.mobile-sidebar-overlay.entered {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background: rgba(0, 0, 0, 0.4);
+}
+
+/* GPU acceleration for animations */
+.animate-fadeIn,
+.animate-scaleIn,
+.transition-all,
+.transition-colors,
+.transition-opacity {
+  will-change: transform, opacity;
+}
+
+/* Optimize scrolling */
+.custom-scrollbar,
+.autosize-scrollbar {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Mobile-specific scroll improvements */
+@media (max-width: 768px) {
+
+  .custom-scrollbar,
+  .autosize-scrollbar {
+    overflow-x: hidden;
+  }
+}
+
+@theme {
+  --font-roboto: 'Roboto', sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-roboto);
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    color: black;
+    background-color: white;
+    font-family: var(--font-roboto);
+    /* Prevent horizontal scroll on mobile */
+    overflow-x: hidden;
+  }
+
+  /* iOS Safari specific fixes */
+  @supports (-webkit-touch-callout: none) {
+    body {
+      /* Fix for iOS Safari bottom bar */
+      min-height: -webkit-fill-available;
+    }
+  }
+}
+
+@layer components {
+  .hover-effect {
+    @apply hover:bg-neutral-800 transition-colors duration-200;
+  }
+
+  .btn-hover {
+    @apply hover:bg-neutral-600 hover:text-white transition-colors duration-200;
+  }
+
+  /* Mobile-first responsive button */
+  .btn-responsive {
+    @apply px-4 py-2 text-sm font-medium rounded-lg transition-colors duration-200;
+    @apply sm:px-6 sm:py-3 sm:text-base;
+    @apply lg:px-8 lg:py-4 lg:text-lg;
+  }
+
+  /* Responsive grid system */
+  .grid-responsive {
+    @apply grid gap-4;
+    @apply grid-cols-1;
+    @apply sm:grid-cols-2;
+    @apply lg:grid-cols-3;
+    @apply xl:grid-cols-4;
+  }
+
+  /* Responsive spacing */
+  .spacing-responsive {
+    @apply p-4;
+    @apply sm:p-6;
+    @apply lg:p-8;
+    @apply xl:p-12;
+  }
+
+  /* Clean Modern Scrollbar */
+  .custom-scrollbar::-webkit-scrollbar,
+  .autosize-scrollbar::-webkit-scrollbar {
+    width: 5px;
+    cursor: pointer;
+  }
+
+  /* Scrollbar appears more visible on container hover */
+  .custom-scrollbar:hover::-webkit-scrollbar,
+  .autosize-scrollbar:hover::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  /* Hide scrollbar arrow buttons */
+  .custom-scrollbar::-webkit-scrollbar-button,
+  .autosize-scrollbar::-webkit-scrollbar-button {
+    display: none;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track,
+  .autosize-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb,
+  .autosize-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(156, 163, 175, 0.3);
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover,
+  .autosize-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(107, 114, 128, 0.8);
+    cursor: pointer;
+  }
+
+  /* More visible scrollbar on container hover */
+  .custom-scrollbar:hover::-webkit-scrollbar-thumb,
+  .autosize-scrollbar:hover::-webkit-scrollbar-thumb {
+    background: rgba(156, 163, 175, 0.6);
+  }
+
+  /* Corner where scrollbars meet */
+  .custom-scrollbar::-webkit-scrollbar-corner,
+  .autosize-scrollbar::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  /* Additional specificity for TextareaAutosize */
+  textarea.autosize-scrollbar::-webkit-scrollbar {
+    width: 5px;
+    cursor: pointer !important;
+  }
+
+  textarea.autosize-scrollbar::-webkit-scrollbar-button {
+    display: none !important;
+  }
+
+  textarea.autosize-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+    cursor: pointer !important;
+  }
+
+  textarea.autosize-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(156, 163, 175, 0.3);
+    border-radius: 5px;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+  }
+
+  textarea.autosize-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(107, 114, 128, 0.8);
+    cursor: pointer !important;
+  }
+
+  textarea.autosize-scrollbar:hover::-webkit-scrollbar {
+    width: 5px !important;
+  }
+
+  textarea.autosize-scrollbar:hover::-webkit-scrollbar-thumb {
+    background: rgba(156, 163, 175, 0.6) !important;
+  }
+
+  textarea.autosize-scrollbar::-webkit-scrollbar-corner {
+    background: transparent !important;
+  }
+
+  /* Mobile-optimized form controls */
+  @media (max-width: 768px) {
+
+    input,
+    textarea,
+    select,
+    button {
+      /* Prevent zoom on iOS */
+      font-size: 16px;
+      /* Improve touch targets */
+      min-height: 44px;
+    }
+
+    /* Larger touch targets for mobile */
+    .touch-target {
+      min-height: 48px;
+      min-width: 48px;
+      padding: 12px;
+    }
+  }
+
+  /* Sidebar content overflow prevention */
+  .sidebar-content {
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .sidebar-content * {
+    max-width: 100%;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  /* Ensure sidebar text content never overflows */
+  .sidebar-text {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Force truncation for sidebar user info */
+  .sidebar-user-info {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .sidebar-user-info p {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Ultra-small screen optimizations (< 400px) */
+  @media (max-width: 400px) {
+    .mobile-sidebar {
+      width: calc(100vw - 32px) !important;
+      max-width: none !important;
+      min-width: unset !important;
+    }
+
+    .mobile-sidebar-overlay {
+      padding: 8px !important;
+      /* Reduce blur intensity on ultra-small screens for better performance */
+      backdrop-filter: blur(6px) !important;
+      -webkit-backdrop-filter: blur(6px) !important;
+    }
+
+    /* Reduce padding in ultra-small screens */
+    .sidebar-content .p-2\.5 {
+      padding: 0.375rem !important;
+      /* 6px instead of 10px */
+    }
+
+    /* Smaller text on ultra-small screens */
+    .sidebar-user-info p {
+      font-size: 0.75rem !important;
+      /* 12px */
+    }
+
+    .sidebar-user-info p.text-xs {
+      font-size: 0.6875rem !important;
+      /* 11px */
+    }
+
+    /* More aggressive text truncation */
+    .sidebar-user-info p {
+      max-width: calc(100% - 40px) !important;
+    }
+
+    /* Reduce header padding */
+    .mobile-sidebar .flex.justify-between {
+      padding-left: 0.5rem !important;
+      padding-right: 0.5rem !important;
+    }
+
+    /* Adjust mobile input padding for smaller screens */
+    .mobile-input-fixed,
+    div.mobile-input-fixed {
+      padding: 12px 12px 20px 12px !important;
+      /* Smaller padding for ultra-small screens */
+    }
+
+    .mobile-content-padding {
+      padding-bottom: 140px !important;
+      /* Reduced to match smaller input height */
+    }
+
+    /* Mobile input section at bottom */
+    .mobile-input-bottom {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: white;
+      border-top: 1px solid #e5e7eb;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+  }
+
+  /* Extra small screens (< 360px) */
+  @media (max-width: 360px) {
+    .mobile-sidebar {
+      width: calc(100vw - 16px) !important;
+      max-width: none !important;
+      min-width: unset !important;
+    }
+
+    .mobile-sidebar-overlay {
+      /* Further reduce blur for performance on very small devices */
+      backdrop-filter: blur(4px) !important;
+      -webkit-backdrop-filter: blur(4px) !important;
+    }
+
+    /* Even more compact layout */
+    .sidebar-content .p-2\.5 {
+      padding: 0.25rem !important;
+      /* 4px */
+    }
+
+    /* Smaller icons on very small screens */
+    .sidebar-content .h-5 {
+      height: 1rem !important;
+      /* 16px instead of 20px */
+      width: 1rem !important;
+    }
+
+    /* Ultra-compact text */
+    .sidebar-user-info p {
+      font-size: 0.6875rem !important;
+      /* 11px */
+      max-width: calc(100% - 32px) !important;
+    }
+
+    .sidebar-user-info p.text-xs {
+      font-size: 0.625rem !important;
+      /* 10px */
+    }
+  }
+
+  /* iPhone SE and similar (< 320px width) */
+  @media (max-width: 320px) {
+    .mobile-sidebar {
+      width: calc(100vw - 8px) !important;
+    }
+
+    .sidebar-content .p-2\.5 {
+      padding: 0.125rem !important;
+      /* 2px */
+    }
+
+    /* Minimize all spacing */
+    .sidebar-user-info {
+      padding-right: 0.25rem !important;
+    }
+
+    .sidebar-user-info p {
+      font-size: 0.625rem !important;
+      /* 10px */
+      line-height: 1.2 !important;
+      max-width: calc(100% - 24px) !important;
+    }
+
+    .sidebar-user-info p.text-xs {
+      font-size: 0.5625rem !important;
+      /* 9px */
+    }
+  }
+
+  /* Markdown Styling for Chat Messages */
+  .prose h1,
+  .prose h2,
+  .prose h3,
+  .prose h4,
+  .prose h5,
+  .prose h6 {
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .prose h1 {
+    font-size: 1.5rem;
+  }
+
+  .prose h2 {
+    font-size: 1.25rem;
+  }
+
+  .prose h3 {
+    font-size: 1.125rem;
+  }
+
+  /* Responsive headings */
+  @media (max-width: 640px) {
+    .prose h1 {
+      font-size: 1.25rem;
+    }
+
+    .prose h2 {
+      font-size: 1.125rem;
+    }
+
+    .prose h3 {
+      font-size: 1rem;
+    }
+  }
+
+  .prose p {
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .prose ul,
+  .prose ol {
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+    padding-left: 1rem;
+  }
+
+  .prose li {
+    margin-top: 0.25rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .prose code {
+    background-color: rgba(0, 0, 0, 0.1);
+    padding: 0.125rem 0.25rem;
+    border-radius: 0.25rem;
+    font-size: 0.875rem;
+  }
+
+  .prose pre {
+    background-color: rgba(0, 0, 0, 0.05);
+    padding: 1rem;
+    border-radius: 0.5rem;
+    overflow-x: auto;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .prose pre code {
+    background-color: transparent;
+    padding: 0;
+    border-radius: 0;
+    font-size: 0.875rem;
+  }
+
+  .prose blockquote {
+    border-left: 4px solid rgba(0, 0, 0, 0.1);
+    padding-left: 1rem;
+    margin-left: 0;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+    font-style: italic;
+  }
+
+  .prose table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .prose th,
+  .prose td {
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    padding: 0.5rem;
+    text-align: left;
+  }
+
+  .prose th {
+    background-color: rgba(0, 0, 0, 0.05);
+    font-weight: 600;
+  }
+
+  /* Responsive tables */
+  @media (max-width: 768px) {
+    .prose table {
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+  }
+
+  /* Image Viewer Animations */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95) translateY(-10px);
+    }
+
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  .animate-fadeIn {
+    animation: fadeIn 0.2s ease-out;
+  }
+
+  .animate-scaleIn {
+    animation: scaleIn 0.3s ease-out;
+  }
+
+  /* Individual image hover effects for message images */
+  .individual-image-hover:hover img {
+    filter: brightness(0.75);
+  }
+
+  .individual-image-hover:hover .eye-overlay {
+    opacity: 1 !important;
+  }
+
+  /* Typing indicator animation improvements */
+  @keyframes typing-bounce {
+
+    0%,
+    60%,
+    100% {
+      transform: translateY(0);
+    }
+
+    30% {
+      transform: translateY(-8px);
+    }
+  }
+
+  .typing-dot {
+    animation: typing-bounce 1.4s infinite ease-in-out;
+  }
+
+  .typing-dot:nth-child(1) {
+    animation-delay: 0s;
+  }
+
+  .typing-dot:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+
+  .typing-dot:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+}
+
+/* Performance optimizations for large lists */
+@layer utilities {
+  .optimize-rendering {
+    content-visibility: auto;
+    contain-intrinsic-size: 0 500px;
+  }
+
+  /* Mobile-specific utilities */
+  @media (max-width: 768px) {
+    .mobile-hidden {
+      display: none;
+    }
+
+    .mobile-full-width {
+      width: 100vw;
+      margin-left: calc(-50vw + 50%);
+    }
+
+    .mobile-safe-area {
+      padding-bottom: env(safe-area-inset-bottom);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+  }
+
+  /* Desktop-specific utilities */
+  @media (min-width: 769px) {
+    .desktop-only {
+      display: block;
+    }
+  }
+
+  /* High DPI display optimizations */
+  @media (-webkit-min-device-pixel-ratio: 2),
+  (min-resolution: 192dpi) {
+    .sharp-images {
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: crisp-edges;
+    }
+  }
+
+  /* ChatArea responsive adjustments for ultra-small screens */
+  @media (max-width: 400px) {
+
+    /* Mobile header adjustments */
+    .mobile-header {
+      padding: 0.5rem !important;
+    }
+
+    .mobile-header h1 {
+      font-size: 1rem !important;
+    }
+
+    /* Input section adjustments */
+    .chat-input-container {
+      padding: 0.5rem !important;
+    }
+
+    /* Reduce button sizes on ultra-small screens */
+    .mobile-button {
+      min-height: 40px !important;
+      min-width: 40px !important;
+      padding: 8px !important;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .mobile-header {
+      padding: 0.25rem !important;
+    }
+
+    .mobile-header h1 {
+      font-size: 0.875rem !important;
+    }
+
+    .chat-input-container {
+      padding: 0.25rem !important;
+    }
+
+    .mobile-button {
+      min-height: 36px !important;
+      min-width: 36px !important;
+      padding: 6px !important;
+    }
+  }
+}
+
+/* Additional ultra-small screen optimizations */
+@media (max-width: 400px) {
+
+  /* Overall mobile layout improvements */
+  .mobile-header {
+    padding: 0.5rem !important;
+  }
+
+  .mobile-header h1 {
+    font-size: 1rem !important;
+  }
+
+  /* Improve all mobile buttons */
+  button {
+    min-height: 40px;
+    min-width: 40px;
+  }
+
+  /* Mobile input section at bottom */
+  .mobile-input-bottom {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    background: white;
+    border-top: 1px solid #e5e7eb;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* Optimize chat messages for mobile */
+  .chat-messages-mobile {
+    padding: 0.5rem !important;
+  }
+
+  /* Adjust message bubbles for small screens */
+  .message-bubble-mobile {
+    max-width: 85% !important;
+    font-size: 0.875rem !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .mobile-header {
+    padding: 0.25rem !important;
+  }
+
+  .mobile-header h1 {
+    font-size: 0.875rem !important;
+  }
+
+  button {
+    min-height: 36px;
+    min-width: 36px;
+  }
+
+  /* Further optimize chat messages for very small screens */
+  .chat-messages-mobile {
+    padding: 0.25rem !important;
+  }
+
+  .message-bubble-mobile {
+    max-width: 90% !important;
+    font-size: 0.8125rem !important;
+  }
+}
+
+/* Mobile input section styling for all mobile devices */
+@media (max-width: 768px) {
+  .mobile-input-fixed {
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 30 !important;
+    background: transparent !important;
+    /* Remove white background panel */
+    border-top: none !important;
+    box-shadow: none !important;
+    /* Remove panel shadow */
+    padding: 16px 16px 24px 16px !important;
+    /* Added bottom padding: top right bottom left */
+  }
+
+  /* More specific selector to override any conflicting Tailwind classes */
+  div.mobile-input-fixed {
+    padding: 16px 16px 24px 16px !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Ensure the InputSection inside mobile-input-fixed maintains its original styling */
+  .mobile-input-fixed>div {
+    /* Let the original InputSection styling show through completely */
+    background: inherit !important;
+    border: none !important;
+    box-shadow: inherit !important;
+  }
+
+  /* Add padding to content to prevent overlap with fixed input */
+  .mobile-content-padding {
+    padding-bottom: 160px !important;
+    /* Increased to account for added bottom padding */
+  }
+
+  /* Ensure input section has proper safe area padding */
+  .mobile-safe-area {
+    padding-bottom: env(safe-area-inset-bottom) !important;
+    padding-left: env(safe-area-inset-left) !important;
+    padding-right: env(safe-area-inset-right) !important;
+  }
+}
